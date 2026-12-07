@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@source "../index.html";
+
+/* Identidade visual da EloFran */
+@theme {
+  --font-sans: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --color-marca-50: #eef2ff;
+  --color-marca-100: #dbe4ff;
+  --color-marca-200: #c7d4fe;
+  --color-marca-700: #24409a;
+  --color-marca-800: #1f3a8a;
+  --color-marca-900: #182e6e;
+
+  --color-fundo: #f3f4f6;
+  --color-entrada: #16a34a;
+  --color-saida: #dc2626;
+}

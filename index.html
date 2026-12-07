@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EloFran - Fluxo de caixa da unidade franqueada">
+  <title>EloFran | Fluxo de caixa</title>
+
+  <link rel="icon" type="image/svg+xml" href="img/logo-elofran.svg">
+
+  <!-- Fonte Poppins (se não houver internet, o navegador usa uma fonte do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS compilado localmente (abre sem internet) -->
+  <link rel="stylesheet" href="css/tailwind.css">
+  <!-- Estilos próprios do projeto -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-fundo font-sans text-slate-900 antialiased">
+  <div class="flex min-h-screen flex-col lg:flex-row">
+
+    <!-- ===== MENU LATERAL (no celular vira barra no topo) ===== -->
+    <aside class="bg-marca-800 text-white lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0">
+      <div class="flex items-center gap-3 px-5 py-4 lg:px-8 lg:pt-8 lg:pb-10">
+        <img src="img/logo-elofran.svg" alt="Logo EloFran" class="h-9 w-9">
+        <span class="text-2xl font-bold tracking-tight">EloFran</span>
+      </div>
+
+      <nav aria-label="Menu principal" class="menu-rolagem overflow-x-auto px-3 pb-3 lg:px-5 lg:pb-0">
+        <ul class="flex gap-2 whitespace-nowrap lg:flex-col lg:gap-1">
+          <li><a href="#" class="block rounded-lg px-4 py-2 text-sm text-marca-100 transition hover:bg-white/10 lg:py-3 lg:text-base">Painel</a></li>
+          <li><a href="#" aria-current="page" class="block rounded-lg bg-white px-4 py-2 text-sm font-semibold text-marca-800 lg:py-3 lg:text-base">Fluxo de caixa</a></li>
+          <li><a href="#" class="block rounded-lg px-4 py-2 text-sm text-marca-100 transition hover:bg-white/10 lg:py-3 lg:text-base">Royalties</a></li>
+          <li><a href="#" class="block rounded-lg px-4 py-2 text-sm text-marca-100 transition hover:bg-white/10 lg:py-3 lg:text-base">Saúde financeira</a></li>
+          <li><a href="#" class="block rounded-lg px-4 py-2 text-sm text-marca-100 transition hover:bg-white/10 lg:py-3 lg:text-base">Crédito</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+
+      <header class="mb-6 lg:mb-8">
+        <h1 class="text-3xl font-bold text-marca-800 sm:text-4xl">Fluxo de caixa</h1>
+        <p class="mt-1 text-sm text-slate-500 sm:text-base">Unidade Centro - Franquia 014</p>
+      </header>
+
+      <div class="grid gap-6 xl:grid-cols-12">
+
+        <!-- ===== FORMULÁRIO: NOVO LANÇAMENTO ===== -->
+        <section aria-labelledby="titulo-form" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 xl:col-span-5">
+          <h2 id="titulo-form" class="text-xl font-semibold">Novo lançamento</h2>
+          <p class="mt-1 text-sm text-slate-500">Registre entradas e saídas do caixa da unidade</p>
+
+          <form action="#" class="mt-6 space-y-5">
+
+            <!-- Tipo: Entrada / Saída (radio estilizado só com CSS) -->
+            <fieldset>
+              <legend class="sr-only">Tipo de lançamento</legend>
+              <div class="flex rounded-xl bg-slate-100 p-1">
+                <label class="flex-1 cursor-pointer">
+                  <input type="radio" name="tipo" value="entrada" class="peer sr-only" checked>
+                  <span class="block rounded-lg py-2.5 text-center font-medium text-slate-500 transition peer-checked:bg-white peer-checked:text-entrada peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-marca-200">Entrada</span>
+                </label>
+                <label class="flex-1 cursor-pointer">
+                  <input type="radio" name="tipo" value="saida" class="peer sr-only">
+                  <span class="block rounded-lg py-2.5 text-center font-medium text-slate-500 transition peer-checked:bg-white peer-checked:text-saida peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-marca-200">Saída</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Valor -->
+            <div>
+              <label for="valor" class="mb-2 block text-sm text-slate-600">Valor</label>
+              <input id="valor" name="valor" type="text" inputmode="decimal" value="R$ 3.840,00"
+                     class="w-full rounded-lg border border-slate-300 px-4 py-3 text-xl font-semibold outline-none transition focus:border-marca-800 focus:ring-2 focus:ring-marca-200">
+            </div>
+
+            <!-- Data e Categoria -->
+            <div class="grid gap-5 sm:grid-cols-2 sm:gap-4">
+              <div>
+                <label for="data" class="mb-2 block text-sm text-slate-600">Data</label>
+                <input id="data" name="data" type="date" value="2026-10-09"
+                       class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-marca-800 focus:ring-2 focus:ring-marca-200">
+              </div>
+              <div>
+                <label for="categoria" class="mb-2 block text-sm text-slate-600">Categoria</label>
+                <select id="categoria" name="categoria"
+                        class="select-seta w-full appearance-none rounded-lg border border-slate-300 bg-white px-4 py-3 pr-10 outline-none transition focus:border-marca-800 focus:ring-2 focus:ring-marca-200">
+                  <option selected>Receita</option>
+                  <option>Fornecedores</option>
+                  <option>Despesas fixas</option>
+                  <option>Pessoal</option>
+                  <option>Royalties</option>
+                  <option>Outros</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Forma de pagamento -->
+            <fieldset>
+              <legend class="mb-2 text-sm text-slate-600">Forma de pagamento</legend>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="pagamento" value="pix" class="peer sr-only" checked>
+                  <span class="inline-block rounded-full border border-slate-300 px-5 py-2 text-sm text-slate-600 transition hover:border-marca-800 peer-checked:border-marca-100 peer-checked:bg-marca-100 peer-checked:font-semibold peer-checked:text-marca-800 peer-focus-visible:ring-2 peer-focus-visible:ring-marca-200">Pix</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="pagamento" value="cartao" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-slate-300 px-5 py-2 text-sm text-slate-600 transition hover:border-marca-800 peer-checked:border-marca-100 peer-checked:bg-marca-100 peer-checked:font-semibold peer-checked:text-marca-800 peer-focus-visible:ring-2 peer-focus-visible:ring-marca-200">Cartão</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="pagamento" value="dinheiro" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-slate-300 px-5 py-2 text-sm text-slate-600 transition hover:border-marca-800 peer-checked:border-marca-100 peer-checked:bg-marca-100 peer-checked:font-semibold peer-checked:text-marca-800 peer-focus-visible:ring-2 peer-focus-visible:ring-marca-200">Dinheiro</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="pagamento" value="boleto" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-slate-300 px-5 py-2 text-sm text-slate-600 transition hover:border-marca-800 peer-checked:border-marca-100 peer-checked:bg-marca-100 peer-checked:font-semibold peer-checked:text-marca-800 peer-focus-visible:ring-2 peer-focus-visible:ring-marca-200">Boleto</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Descrição -->
+            <div>
+              <label for="descricao" class="mb-2 block text-sm text-slate-600">Descrição</label>
+              <textarea id="descricao" name="descricao" rows="3" placeholder="Ex: Vendas do dia, compra de insumos..."
+                        class="w-full resize-none rounded-lg border border-slate-300 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-marca-800 focus:ring-2 focus:ring-marca-200"></textarea>
+            </div>
+
+            <!-- Botões -->
+            <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
+              <button type="reset" class="rounded-lg border-2 border-marca-800 px-6 py-3 font-semibold text-marca-800 transition hover:bg-marca-50 sm:w-2/5">Cancelar</button>
+              <button type="submit" class="rounded-lg bg-marca-800 px-6 py-3 font-medium text-white transition hover:bg-marca-900 sm:w-3/5">Salvar lançamento</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== RESUMO + ÚLTIMOS LANÇAMENTOS ===== -->
+        <div class="space-y-6 xl:col-span-7">
+
+          <!-- Cartões de resumo do mês -->
+          <section aria-label="Resumo do mês de outubro" class="grid gap-4 sm:grid-cols-3">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm text-slate-500">Entradas (out)</h3>
+                <img src="img/icone-entrada.svg" alt="" class="h-5 w-5">
+              </div>
+              <p class="mt-2 text-2xl font-bold text-entrada">R$ 11.510,00</p>
+            </article>
+
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm text-slate-500">Saídas (out)</h3>
+                <img src="img/icone-saida.svg" alt="" class="h-5 w-5">
+              </div>
+              <p class="mt-2 text-2xl font-bold text-saida">R$ 4.540,00</p>
+            </article>
+
+            <article class="rounded-2xl bg-marca-800 p-5 text-white shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm text-marca-100">Saldo atual</h3>
+                <img src="img/icone-saldo.svg" alt="" class="h-5 w-5">
+              </div>
+              <p class="mt-2 text-2xl font-bold">R$ 6.970,00</p>
+            </article>
+          </section>
+
+          <!-- Lista de lançamentos -->
+          <section aria-labelledby="titulo-lista" class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="flex items-center justify-between px-5 pt-5 pb-3 sm:px-6">
+              <h2 id="titulo-lista" class="text-xl font-semibold">Últimos lançamentos</h2>
+              <a href="#" class="text-sm font-semibold text-marca-800 hover:underline">Ver todos</a>
+            </div>
+
+            <ul class="divide-y divide-slate-100">
+              <li class="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50 sm:gap-6 sm:px-6">
+                <time datetime="2026-10-09" class="w-12 shrink-0 text-sm font-medium text-slate-500">09/10</time>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-medium">Vendas do dia</p>
+                  <p class="text-sm text-slate-500">Receita</p>
+                </div>
+                <span class="shrink-0 font-semibold text-entrada">+R$ 3.840,00</span>
+              </li>
+              <li class="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50 sm:gap-6 sm:px-6">
+                <time datetime="2026-10-09" class="w-12 shrink-0 text-sm font-medium text-slate-500">09/10</time>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-medium">Compra de insumos</p>
+                  <p class="text-sm text-slate-500">Fornecedores</p>
+                </div>
+                <span class="shrink-0 font-semibold text-saida">-R$ 1.250,00</span>
+              </li>
+              <li class="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50 sm:gap-6 sm:px-6">
+                <time datetime="2026-10-08" class="w-12 shrink-0 text-sm font-medium text-slate-500">08/10</time>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-medium">Vendas do dia</p>
+                  <p class="text-sm text-slate-500">Receita</p>
+                </div>
+                <span class="shrink-0 font-semibold text-entrada">+R$ 4.110,00</span>
+              </li>
+              <li class="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50 sm:gap-6 sm:px-6">
+                <time datetime="2026-10-08" class="w-12 shrink-0 text-sm font-medium text-slate-500">08/10</time>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-medium">Conta de energia</p>
+                  <p class="text-sm text-slate-500">Despesas fixas</p>
+                </div>
+                <span class="shrink-0 font-semibold text-saida">-R$ 890,00</span>
+              </li>
+              <li class="flex items-center gap-4 px-5 py-4 transition hover:bg-slate-50 sm:gap-6 sm:px-6">
+                <time datetime="2026-10-07" class="w-12 shrink-0 text-sm font-medium text-slate-500">07/10</time>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-medium">Vendas do dia</p>
+                  <p class="text-sm text-slate-500">Receita</p>
+                </div>
+                <span class="shrink-0 font-semibold text-entrada">+R$ 3.560,00</span>
+              </li>
+              <li class="flex items-center gap-4 rounded-b-2xl px-5 py-4 transition hover:bg-slate-50 sm:gap-6 sm:px-6">
+                <time datetime="2026-10-07" class="w-12 shrink-0 text-sm font-medium text-slate-500">07/10</time>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-medium">Folha semanal</p>
+                  <p class="text-sm text-slate-500">Pessoal</p>
+                </div>
+                <span class="shrink-0 font-semibold text-saida">-R$ 2.400,00</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <footer class="mt-10 text-center text-xs text-slate-400">
+        EloFran &copy; 2026 - Saúde financeira para redes de franquias
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
